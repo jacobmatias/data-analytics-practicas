@@ -3,10 +3,7 @@
 # RetailPro — Proyecto de Data Analytics
 
 ## Descripción del proyecto
-
-RetailPro es un proyecto de análisis de datos desarrollado con SQL Server y Power BI. Su objetivo es organizar, consultar y analizar información comercial para obtener indicadores que permitan comprender el comportamiento de las ventas de un comercio.
-
-El proyecto utiliza una base de datos relacional denominada `Ventas_Tech_DB (TechStore)` y forma parte de un proceso de aprendizaje práctico en análisis de datos.
+RetailPro es un proyecto de análisis de datos desarrollado sobre una base de datos relacional denominada `Ventas_Tech_DB (TechStore)`. El proyecto utiliza SQL Server para la gestión y consulta de información comercial, y Power BI para el modelado, análisis y visualización de los datos.
 
 ## Objetivos
 
@@ -31,12 +28,12 @@ El proyecto utiliza una base de datos relacional denominada `Ventas_Tech_DB (Tec
 
 La base de datos está compuesta por cuatro tablas principales:
 
-- **categorias:** almacena las categorías de productos.
-- **clientes:** contiene información de los clientes.
-- **productos:** registra el catálogo de productos y su relación con las categorías.
-- **ventas:** almacena las operaciones comerciales, incluyendo cantidades, precios y fechas.
+- **categorias:** identificada por `id_categoria`.
+- **clientes:** identificada por `id_cliente`.
+- **productos:** identificada por `id_producto`, relacionada con categorías mediante `id_categoria`.
+- **ventas:** registra las operaciones comerciales y se relaciona con clientes mediante `id_cliente` y productos mediante `id_producto`.
 
-Las relaciones entre las tablas permiten combinar información comercial para realizar análisis integrados.
+Las relaciones permiten integrar información de clientes, productos, categorías y ventas para realizar análisis comerciales.
 
 ## Consultas SQL desarrolladas
 
@@ -79,11 +76,13 @@ data-analytics-practicas/
 ## Cómo ejecutar el proyecto
 
 1. Instalar SQL Server y SQL Server Management Studio.
-2. Abrir SQL Server Management Studio y conectarse a una instancia.
-3. Abrir el archivo `ventas_tech_db.sql`.
-4. Ejecutar el script para crear las tablas, insertar los datos y validar la carga.
-5. Abrir los scripts de consultas SQL y ejecutarlos sobre la base de datos creada.
-6. Conectar Power BI a SQL Server para importar los datos y desarrollar el modelo analítico.
+2. Conectarse a una instancia de SQL Server.
+3. Ejecutar `ventas_tech_db.sql` para crear y cargar la base de datos.
+4. Ejecutar los scripts de diseño y consultas según el módulo correspondiente.
+5. Verificar los resultados de las consultas SQL.
+6. Conectar Power BI a SQL Server para importar los datos y construir el modelo analítico.
+
+**Precaución:** el script de creación contiene instrucciones `DROP TABLE`, que eliminan las tablas existentes antes de recrearlas. Ejecutarlo únicamente cuando se desee reconstruir la base de datos.
 
 **Importante:** `ventas_tech_db.sql` contiene instrucciones DROP TABLE. Su ejecución recrea las tablas y elimina los datos existentes en ellas. Utilizarlo solamente cuando se quiera reconstruir la base de datos.
 
